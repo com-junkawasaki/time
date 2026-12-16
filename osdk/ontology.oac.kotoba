@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/time
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.relationaltime.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/time")
+  (:iri-base "https://itonami.cloud/ns/relational-time#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :relational-time/IncidenceBoundary
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/boundaryId :relational-time/sign :relational-time/sourceEventId :relational-time/targetEventId])
+    (:invariant "The invariant object is causal order; every local step is causal precedence and causal precedence is transitive.")
+    (:meaning "governs"))
+
+  (class :relational-time/LocalPrecedence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/precedenceId :relational-time/boundaryId :relational-time/priorEventId :relational-time/subsequentEventId :relational-time/isVerified])
+    (:invariant "Every clock advances along every causal chain; existence of a clock implies absence of causal loops.")
+    (:meaning "governs"))
+
+  (class :relational-time/RelationalTime
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/relationId :relational-time/priorEventId :relational-time/subsequentEventId :relational-time/transitiveDepth :relational-time/isAcyclic])
+    (:invariant "Strictly monotone regraduation preserves clocks; a numeric tick is a derived coordinate and may be replaced.")
+    (:meaning "governs"))
+
+  (class :relational-time/EmergentClock
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/clockId :relational-time/tickValue :relational-time/eventId :relational-time/isMonotone :relational-time/lastAdvanced])
+    (:invariant "Negative Inc endpoints precede a cell and positive endpoints follow it.")
+    (:meaning "governs"))
+
+  (class :relational-time/CausalChain
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/chainId :relational-time/length :relational-time/isLoopFree :relational-time/startEventId :relational-time/endEventId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A maximal chain of events connected by relational time; existence of a clock implies absence of causal loops."))
+
+  (class :relational-time/Regraduation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :relational-time/entityId)
+    (:required [:relational-time/entityId :relational-time/regraduationId :relational-time/sourceClockId :relational-time/targetTickOffset :relational-time/preservesMonotonicity :relational-time/appliedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A strictly monotone regraduation mapping that preserves clocks; a numeric tick is a derived coordinate and may be replaced."))
+
+  (relation :relational-time/inducedPrecedence
+    (:from :relational-time/IncidenceBoundary)
+    (:to :relational-time/LocalPrecedence)
+    (:foreign-key :relational-time/entityId))
+
+  (relation :relational-time/closesToRelationalTime
+    (:from :relational-time/LocalPrecedence)
+    (:to :relational-time/RelationalTime)
+    (:foreign-key :relational-time/entityId))
+
+  (relation :relational-time/labelsEvent
+    (:from :relational-time/EmergentClock)
+    (:to :relational-time/RelationalTime)
+    (:foreign-key :relational-time/entityId))
+
+  (relation :relational-time/spansChain
+    (:from :relational-time/RelationalTime)
+    (:to :relational-time/CausalChain)
+    (:foreign-key :relational-time/entityId))
+
+  (relation :relational-time/regraduatesClock
+    (:from :relational-time/Regraduation)
+    (:to :relational-time/EmergentClock)
+    (:foreign-key :relational-time/entityId))
+
+  (cross-relation :relational-time/relationalTimeToRepositoryAnchor
+    (:from :relational-time/IncidenceBoundary)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :relational-time/repositoryAnchorId))
+
+  (cross-relation :relational-time/relationalTimeToCanonicalParent
+    (:from :relational-time/IncidenceBoundary)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :relational-time/canonicalTargetId))
+
+  (action :relational-time/record-incidence-boundary
+    (:target :relational-time/IncidenceBoundary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new signed incidence boundary between two events, inducing a local precedence observation."))
+
+  (action :relational-time/verify-local-precedence
+    (:target :relational-time/LocalPrecedence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a local precedence observation as verified by the Lean 4 checker."))
+
+  (action :relational-time/compute-transitive-closure
+    (:target :relational-time/RelationalTime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive the full relational time relation from the set of local precedence observations."))
+
+  (action :relational-time/assign-emergent-clock
+    (:target :relational-time/EmergentClock)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a compatible event labelling as an emergent clock reading to an event."))
+
+  (action :relational-time/apply-regraduation
+    (:target :relational-time/Regraduation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a strictly monotone regraduation to an existing emergent clock, preserving all causal chains."))
+
+)

@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-time-v1",
+  "ontologyApiName": "comJunkawasakiTime",
+  "ontologySha256": "9c639bfecee86b0f776c5960e918ea2351256ef5dd3ad8082eb71b773fa57f97",
+  "ontologyMetadataSha256": "03a8abe5bbfdc591dffc131ec6c016f6930368c821951074d86cf852ebd4e612",
+  "sdkTreeSha256": "698e479c4cb757449b990616fd988fe642b980d33c24d0d7a79d525824b1d245",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ad5fdf3ff478fce2e185d451f84540d32e77a86ec98810aa2ee7d6b3d321865b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0c998641d35160d17163fa5cce03a8d084c05d84daa9883005f7cd6a90b97a81"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "0d25ee826d545532d704febf37669c1de99e129b7aaef63140f8e81357771a99"
+    },
+    {
+      "path": "sdk/ontology/actions/applyRegraduation.ts",
+      "sha256": "1b4966c13ce62d43a0562107ef8443fa1ee8324fdc75f81bb1f4c8ca4f705bf4"
+    },
+    {
+      "path": "sdk/ontology/actions/assignEmergentClock.ts",
+      "sha256": "4ea4d9eb9e5649442d3f11f46ab88ca9f967ee47d403d64ec694d9327c960b65"
+    },
+    {
+      "path": "sdk/ontology/actions/computeTransitiveClosure.ts",
+      "sha256": "50cb13704e0b8344a23f4b7a0ac721e498e8151c02e7ef1008ba711fb288186b"
+    },
+    {
+      "path": "sdk/ontology/actions/recordIncidenceBoundary.ts",
+      "sha256": "9816af242b20a87a432ef53f947a90a21098ed11a6b413958608223a062c5215"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyLocalPrecedence.ts",
+      "sha256": "cf07d6fd02e7e92d50225ec30c1b04874ce45d453ccc20044f3fdb940134209b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "2901fd0262b411e3d531dcc58e3b5a1bb7d1b7cb589f1fa2d766e68f16fcc504"
+    },
+    {
+      "path": "sdk/ontology/objects/CausalChain.ts",
+      "sha256": "e5fcc4044705cd7607dd24879223fb3d39d0f9c92a33a155561289fe4944578a"
+    },
+    {
+      "path": "sdk/ontology/objects/EmergentClock.ts",
+      "sha256": "eaf5b6d1efac04daf0451eb4868e52af6cfb72b6dce7ab014ff34ed86d072ce6"
+    },
+    {
+      "path": "sdk/ontology/objects/IncidenceBoundary.ts",
+      "sha256": "3efc40ebbcbd8b3d70fd0e7b59ed3d72ac553295d8e322e462df1c2da9d7d71a"
+    },
+    {
+      "path": "sdk/ontology/objects/LocalPrecedence.ts",
+      "sha256": "ddfd90b66ea5dbb24ffaae302cd960e97f81e4d1b32708236681f478ccdf68d5"
+    },
+    {
+      "path": "sdk/ontology/objects/Regraduation.ts",
+      "sha256": "149a06021692df5df01524c2f88b3b0ab2ffb9c14bdf4a98c835b7b727ea7c6b"
+    },
+    {
+      "path": "sdk/ontology/objects/RelationalTime.ts",
+      "sha256": "e4ba6ba450abaaffa44ab0b260a969a3068fd6900550f2a0aa4c6f9d559443a5"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "95842ecb68e87bd5da5f4d3b1c9937fbda4f6fb50a91ad39a994a559e56e318d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "76c91525f64ed45e229c007564d6ef2e145b9786503b5a922ad46d46128c4bfc"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
